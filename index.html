@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- saved from url=(0381)https://partner.nsfocus.com/check/agent.html?name=%E6%B7%B1%E5%9C%B3%E5%B8%82%E9%9B%B6%E6%97%A5%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8&level=%E9%87%91%E7%89%8C%E7%BB%8F%E9%94%80%E5%95%86&code=PA2025301656&region=%E5%B9%BF%E4%B8%9C%E7%9C%81&date=2025%E5%B9%B44%E6%9C%881%E6%97%A5%E8%87%B32026%E5%B9%B43%E6%9C%8831%E6%97%A5&otype=&sign=7b935df62ae19170c7e51bc56bd57320 -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimum-sacle=1, maximum-scale=1">
+    <style>
+        body {
+            margin: 0;
+        }
+
+        #app {
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .content {
+            width: 100vw;
+            font-size: 4.375vw;
+            white-space: normal
+        }
+
+        #has_data {
+            /*            background-color: #f3f9ed;
+            border: 1px solid #87c74d;
+            box-shadow: 10px 5px 5px #bfbfbf;*/
+            margin: 3vw 1vw;
+        }
+        /*#has_data span {
+            display: inline-block;
+        }*/
+        .row {
+            line-height: 9.25vw;
+            margin: 10px 8px;
+            border-bottom: 1px solid #bfbfbf
+        }
+        /*
+            .row .lable {
+                display:inline-block;
+                width: 28.9vw;
+            }
+
+            .row .dataValue {
+                display: inline-block;
+                margin-left: 28.9vw;
+            }*/
+    </style>
+
+</head>
+<body>
+    <div id="app">
+        <div class="content">
+            <div id="no_data" style="display: none;">未查询到数据</div>
+
+            <div id="has_data" style="display: block;">
+                <div class="row">
+                    <span class="lable">经销商名称：</span>
+                    <span id="name" class="dataValue">深圳市前海比特信息技术有限公司</span>
+                </div>
+                <div class="row">
+                    <span class="lable">认 证 级 别：</span>
+                    <span id="level" class="dataValue">金牌经销商</span>
+                </div>
+                <div class="row" id="agent_otype" style="display:none;">
+                    <span class="lable">优 选 计 划：</span>
+                    <span id="otype" class="dataValue"></span>
+                </div>
+                <div class="row">
+                    <span class="lable">证 书 编 码：</span>
+                    <span id="code" class="dataValue">PA2026100016</span>
+                </div>
+                <div class="row">
+                    <span class="lable">合 作 区 域：</span>
+                    <span id="region" class="dataValue">广东省</span>
+                </div>
+                <div class="row">
+                    <span class="lable">有 效 时 间：</span>
+                    <span id="date" class="dataValue">2026年1月1日至2026年12月31日</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+
+        function ajax_get() {
+            //let param = getUrlParamsObj();
+
+            // 1. 实例化xhr对象
+            const xhr = new XMLHttpRequest()
+            // 2. 设置请求方法和地址
+            let url = decodeURI(window.location.href).replace("/agent.html", "/agent")
+            xhr.open('get', url)
+
+            // 3. 设置请求头 （可省略，看需）
+            //xhr.setRequestHeader('myHeader', 'goodHeader')
+            // 4. 注册回调函数
+            //  readystatechange  ==> 表示ajax请求的状态改变
+            // xhr.readystate ==> 从我们实例化xhr对象开始，就在变化 0-4 值， 4 表示服务器已经把数据返回给我了
+            xhr.addEventListener('readystatechange', function () {
+                if (xhr.readyState === 4) {
+                    if (xhr.status >= 200 && xhr.status < 300 || xhr.status === 304) {
+                        data = JSON.parse(xhr.response);
+                        setDataToHtml(data)
+                    } else {
+                        console.log('请求不成功')
+                    }
+
+                }
+            })
+
+            // 5. 发送请求
+            xhr.send()
+        }
+        ajax_get();
+
+        function setDataToHtml(data) {
+            document.getElementById("no_data").style.display = "none";
+            document.getElementById("has_data").style.display = "block";
+            if (data) {
+                for (let k in data) {
+                    if (k === "otype" && data[k]) {
+                        document.getElementById("agent_otype").style.display = "block";
+                    }
+                    let tdom = document.getElementById(k);
+                    if (tdom) {
+                        tdom.innerHTML = data[k];
+                    }
+                }
+            }
+
+        }
+    </script>
+
+</body></html>
